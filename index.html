@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Undangan Khitanan & Gusaran | Nashwa & El Fathan</title>
+    
+    <!-- CSS Terpisah -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Google & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Layar Sampul / Cover (Tema Anak Simpel Elegan) -->
+    <div class="cover-screen" id="coverScreen">
+        <div class="cover-content">
+            <div class="cloud-decoration-top"></div>
+            <p class="subtitle-cover">Tasyakuran Khitanan & Gusaran</p>
+            <h1 class="title-cover">Nashwa & <br>El Fathan</h1>
+            <div class="to-guest-box">
+                <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <h4 id="guestName">Tamu Undangan</h4>
+            </div>
+            <button class="btn-open" onclick="openInvitation()">
+                <i class="fa-regular fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="main-content" id="mainContent">
+        
+        <!-- Bagian Pembuka / Hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+                <h1>Nashwa & El Fathan</h1>
+                <p class="date-hero">Minggu, 31 Mei 2026</p>
+            </div>
+        </section>
+
+        <!-- Bagian Profil Anak -->
+        <section class="profile">
+            <div class="container">
+                <h2>Tasyakuran</h2>
+                <p class="intro-text">Assalamu’alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara Khitanan & Gusaran putra-putri kami:</p>
+                
+                <div class="photo-wrapper">
+                    <!-- Sediakan foto anak di folder yang sama -->
+                    <img src="poto/nama.png" alt="Nashwa & El Fathan" class="profile-img">
+                </div>
+
+                <div class="children-names">
+                    <h3>Nashwa Dwisa Priatna</h3>
+                    <p class="ampersand">&</p>
+                    <h3>El Fathan Putra Firdaus</h3>
+                </div>
+
+                <div class="parents">
+                    <p>Putra & Putri dari:</p>
+                    <p class="parent-name">Bpk. Dadang Supriatna & Ibu Yulinar (Mah Marwha)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Countdown (Hitung Mundur) -->
+        <section class="countdown-section">
+            <div class="container">
+                <h3>Menuju Hari Bahagia</h3>
+                <div id="timer" class="timer-display">
+                    <div class="timer-segment">
+                        <span id="days">00</span>
+                        <p>Hari</p>
+                    </div>
+                    <div class="timer-segment">
+                        <span id="hours">00</span>
+                        <p>Jam</p>
+                    </div>
+                    <div class="timer-segment">
+                        <span id="minutes">00</span>
+                        <p>Menit</p>
+                    </div>
+                    <div class="timer-segment">
+                        <span id="seconds">00</span>
+                        <p>Detik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Waktu & Lokasi -->
+        <section class="event-details">
+            <div class="container">
+                <div class="event-card">
+                    <i class="fa-solid fa-star gold-icon"></i>
+                    <h3>Waktu Acara</h3>
+                    <p class="day-text">Minggu</p>
+                    <p class="date-text">31 Mei 2026</p>
+                    <p class="time-text">09.00 WIB - Selesai</p>
+                    
+                    <hr class="card-divider">
+                    
+                    <i class="fa-solid fa-location-dot gold-icon"></i>
+                    <h3>Lokasi</h3>
+                    <p class="loc-text">Sapan Sasak Besi Citarik</p>
+                    <a href="https://maps.app.goo.gl/zehGymBA3T9AryEd6" target="_blank" class="btn-maps">
+                        <i class="fa-solid fa-map-location-dot"></i> Lihat di Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Amplop Digital -->
+        <section class="digital-envelope">
+            <div class="container">
+                <h2>Amplop Digital</h2>
+                <p>Doa restu Anda adalah berkah bagi kami. Namun bagi Anda yang ingin memberikan tanda kasih, tersedia melalui:</p>
+                
+                <div class="bank-grid">
+                    <div class="bank-card">
+                        <img src="poto/logo_bca.png" alt="BCA" class="bank-logo">
+                        <p class="acc-num" id="rekBca">8470413710</p>
+                        <p class="acc-name">a.n Dadang Supriatna</p>
+                        <button class="btn-copy" onclick="copyText('8470413710')">Salin No. Rek</button>
+                    </div>
+
+                    <div class="bank-card">
+                        <img src="poto/logo_danae.png" alt="DANA" class="bank-logo">
+                        <p class="acc-num" id="noDana">089680751779</p>
+                        <p class="acc-name">a.n Yulinar</p>
+                        <button class="btn-copy" onclick="copyText('089680751779')">Salin No. Dana</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Penutup -->
+        <footer class="footer">
+            <p>Atas kehadiran dan doa restunya, kami ucapkan terima kasih.</p>
+            <p class="closing">Wassalamu'alaikum Wr. Wb.</p>
+            <h3 class="family-name">Kel. Bpk. Dadang & Ibu Yulinar</h3>
+        </footer>
+    </main>
+
+    <!-- Kontrol Musik -->
+    <audio id="bgMusic" loop>
+        <source src="Maher Zain - Number One For Me [Lyrics & Terjemahan].mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" class="music-btn" onclick="toggleMusic()">
+        <i class="fa-solid fa-compact-disc" id="musicIcon"></i>
+    </button>
+
+    <!-- JS Terpisah -->
+    <script src="script.js"></script>
+</body>
+</html>

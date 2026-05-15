@@ -1,0 +1,475 @@
+/* --- Pembersihan Dasar & Pengaturan Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #4a5568;
+    background-color: #f4f7f6; /* Warna dasar abu-hijau pastel sangat muda */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    padding-right: 20px;
+    padding-left: 20px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Tipografi - Menggunakan font Fredoka yang semi-rounded agar ramah anak tapi tetap rapi */
+h1, h2, h3, .family-name {
+    font-family: 'Fredoka One', cursive;
+    color: #2d3748;
+    font-weight: normal;
+}
+
+/* --- Layar Sampul / Cover (Tema Anak Elegan) --- */
+.cover-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    /* Background menggunakan gradasi warna pastel ceria namun kalem, ditambah pola lingkaran abstrak */
+    background: radial-gradient(circle at 20% 20%, rgba(224, 242, 241, 0.8), transparent),
+                radial-gradient(circle at 80% 80%, rgba(254, 243, 199, 0.9), transparent),
+                linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+    padding: 20px;
+}
+
+.cover-content {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.subtitle-cover {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #0d9488; /* Warna tosca tua yang elegan */
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.title-cover {
+    font-size: 2.6rem;
+    color: #111827;
+    line-height: 1.2;
+    margin-bottom: 35px;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+}
+
+.to-guest-box {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    margin-bottom: 35px;
+    border: 2px dashed #b2dfdb;
+}
+
+.to-guest-box p {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.to-guest-box h4 {
+    color: #0f766e;
+    font-size: 1.3rem;
+    margin-top: 5px;
+}
+
+.btn-open {
+    padding: 14px 32px;
+    background-color: #0d9488;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(13, 148, 136, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-open:hover {
+    background-color: #0f766e;
+    transform: translateY(-2px);
+}
+
+/* --- Area Konten Utama --- */
+.main-content {
+    display: none;
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 0 40px rgba(0,0,0,0.03);
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 60vh;
+    background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.bismillah {
+    font-size: 1.4rem;
+    color: #0d9488;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.date-hero {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* --- Profile Section --- */
+.profile {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.profile h2 {
+    font-size: 2rem;
+    color: #0d9488;
+    margin-bottom: 15px;
+}
+
+.intro-text {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+.photo-wrapper {
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 35px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid #e0f2f1;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.children-names h3 {
+    font-size: 1.5rem;
+    color: #1e293b;
+}
+
+.ampersand {
+    font-size: 1.6rem;
+    color: #f59e0b; /* Aksen kuning ceria */
+    margin: 5px 0;
+}
+
+.parents {
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.parent-name {
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-top: 5px;
+    color: #0f766e;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- Countdown Section --- */
+.countdown-section {
+    background: #0d9488;
+    color: #ffffff;
+    padding: 40px 0;
+    text-align: center;
+    border-radius: 25px;
+    margin: 0 20px;
+}
+
+.countdown-section h3 {
+    color: #fef08a;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.timer-display {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.timer-segment {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 0;
+    border-radius: 15px;
+    width: 75px;
+    backdrop-filter: blur(5px);
+}
+
+.timer-segment span {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffffff;
+    display: block;
+    font-family: 'Poppins', sans-serif;
+}
+
+.timer-segment p {
+    font-size: 0.7rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+}
+
+/* --- Waktu & Lokasi --- */
+.event-details {
+    padding: 60px 0;
+}
+
+.event-card {
+    background: #fbfdfc;
+    border: 2px solid #e6f4f1;
+    padding: 40px 20px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(13, 148, 136, 0.02);
+}
+
+.gold-icon {
+    font-size: 2rem;
+    color: #f59e0b;
+    margin-bottom: 12px;
+}
+
+.event-card h3 {
+    font-size: 1.4rem;
+    color: #0f766e;
+    margin-bottom: 15px;
+}
+
+.day-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #334155;
+}
+
+.date-text {
+    font-size: 1.9rem;
+    color: #0d9488;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.time-text {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.card-divider {
+    border: 0;
+    height: 2px;
+    background: #ccebd8;
+    margin: 30px auto;
+    width: 50%;
+}
+
+.loc-text {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.btn-maps {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #0d9488;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+}
+
+.btn-maps:hover {
+    background: #0f766e;
+}
+
+/* --- Amplop Digital --- */
+.digital-envelope {
+    padding: 60px 0;
+    background: #f0fdfa;
+    border-top: 1px solid #e0f2f1;
+}
+
+.digital-envelope h2 {
+    color: #0d9488;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.digital-envelope p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.bank-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bank-card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Menambahkan aksen lingkaran kecil hiasan khas anak-anak di pojok kartu bank */
+.bank-card::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 40px;
+    height: 40px;
+    background: #ccfbf1;
+    border-radius: 50%;
+}
+
+.bank-logo {
+    height: 28px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.acc-num {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #1e293b;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.acc-name {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.btn-copy {
+    padding: 8px 20px;
+    background: transparent;
+    border: 2px solid #0d9488;
+    color: #0d9488;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+}
+
+.btn-copy:hover {
+    background: #0d9488;
+    color: white;
+}
+
+/* --- Footer --- */
+.footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.footer p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.closing {
+    font-style: italic;
+    margin: 15px 0 35px;
+}
+
+.family-name {
+    font-size: 1.4rem;
+    color: #0d9488;
+}
+
+/* --- Floating Music Button --- */
+.music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(13, 148, 136, 0.9);
+    color: white;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Animasi Muncul Lembut */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
